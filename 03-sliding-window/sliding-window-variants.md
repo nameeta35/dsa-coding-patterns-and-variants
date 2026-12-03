@@ -1,14 +1,11 @@
 # Sliding Window — Patterns and Variants
 
-**Don't use sliding window for sub-array problems that can contain negative integers**
+**When to use sliding window**
 
 ```text
 Can I decide whether to move left or right based on the current window in a way that never requires me to reconsider earlier elements?
 If yes, sliding window is a candidate.
 If no, especially because negative numbers destroy monotonicity, think prefix sum.
-
-If a window can evaluate to a negative output, initialize maxVariable = Integer.MIN_VALUE 
-
 ```
 
 | Pattern | Test case | Purpose |
@@ -259,6 +256,7 @@ time - o(n), space -O(n) worst case deques can end up storing all elements
 ## Technical review notes
 
 - Negative values invalidate some variable-length sum windows, not fixed windows or min/max deque windows.
+- If a window can evaluate to a negative output, initialize maxVariable = Integer.MIN_VALUE 
 - Templates are illustrative; initialize answer, validate k, and guard shrinking boundaries. Maximum length should start at zero if empty input is allowed.
 - Use long for sums and max-minus-min differences if integer overflow is possible.
 - Deque tie handling depends on whether equal indices must be retained. The O(N²) comment describes an earlier approach; the optimized deque algorithm is O(N).
