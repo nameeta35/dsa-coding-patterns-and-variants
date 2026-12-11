@@ -1,37 +1,45 @@
 # Backtracking — Patterns and Variants
 
-### Pattern1: 1D Backtracking
+## Clarifying Questions to Ask 
 
-```text
-*** Time complexity ≈ (number of choices per step) ^ (height of the recursion 
-tree)
+Can the input contain duplicate numbers?
+If yes, should duplicate results be removed?
+Also, can each number be used only once per subset or reused?
+And does the order of numbers matter in the result?”
+“What are the constraints on input size and values?”
 
-*** Return true / false in backtracking ONLY when:
--> You are searching for ONE valid solution and want to stop as soon as you find it
--> You do NOT return true/false when you want all solutions.
+## Dos and don'ts
 
-*** You do NOT need to undo primitives passed as parameters in recursion
-as long as they are not shared mutable state.
+### Return true / false in backtracking ONLY when:
+You are searching for ONE valid solution and want to stop as soon as you find it
 
-*** Handle duplicates in path 
+You do NOT return true/false when you want all solutions.
+
+### Do not need to undo primitives passed as parameters in recursion as long as they are not shared mutable state.
+
+### Handle duplicates in path 
 used[i] = true;
 
-*** Handle duplicates on same recursion level
+### Handle duplicates on same recursion level
 1. sorting the input
 2. skip duplicates 
 if (i > index && nums[i] == nums[i - 1]) continue;
 
-*** Different ways of passing index to next level
+### Different ways of passing index to next level
 pass i+1 
 pass i 
 or we can loop from 0 to n every recursion level 
 pass end + 1 for splitting strings
 
-
-*** Return is used when:
+###  Return only when:
 ✅ Case 1 — You reached a terminal depth
 ✅ Case 2 — Invalid state reached
 ✅ Case 3 — Exactly one solution per path
+
+### Pattern1: 1D Backtracking
+
+
+```text
 
 void backtrack(state) {
     if (state is a solution) {
@@ -48,15 +56,8 @@ void backtrack(state) {
     }
 }
 
-*** CQ's
-Can the input contain duplicate numbers?
-If yes, should duplicate results be removed?
-Also, can each number be used only once per subset or reused?
-And does the order of numbers matter in the result?”
-“What are the constraints on input size and values?”
-
-*** -Stringbuilder backtracking 
- sb.deleteCharAt(sb.length() - 1);
+*** Time complexity ≈ (number of choices per step) ^ (height of the recursion 
+tree)
 
 *** Backtracking in Graph 
 Mark current
@@ -69,25 +70,17 @@ Choose
 Recurse
 Undo choice
 
-*** Sets for Sudoku Solver
- Set<Character>[] rows = new HashSet[9];
- Set<Character>[] cols = new HashSet[9];
- Set<Character>[][] boxes = new HashSet[3][3];
- List<int[]> emptyCells = new ArrayList<>();
-
-*** General directed graph (cycles may exist)
-✅ Use visited (or some form of cycle detection).
 ```
 
 ### Pattern2: Word Partitioning
 
 ```java
-/* Given a string s, partition s such that every substring of the partition is a palindrome. Return all possible palindrome partitioning of s.*/
+Given a string s, partition s such that every substring of the partition is a palindrome. Return all possible palindrome partitioning of s.
 
-//string s = "aab"
-//output = [["aa" , "b"], ["a", "a", "b"]]
+string s = "aab"
+output = [["aa" , "b"], ["a", "a", "b"]]
 
-//cq
+Clarifying Questions
 //does s only contain 26 lowercase characters?
 //max length of string ? 16
 //duplicate palindromes allowed?
@@ -290,8 +283,5 @@ Graph: adjacency list.
 - Boolean return is useful for existence or early termination, but not mandatory; enumerating all solutions normally uses void or collects results.
 - `used[i]` prevents reusing an index on a path, not duplicate values by itself. Same-level duplicate skipping assumes sorted input and the appropriate start index.
 - Palindrome partitioning complexity depends on palindrome checking, substring creation and output copying; the stated O(n × 2^n) assumes suitable accounting or preprocessing.
-- Word Search's O(M × N × 3^L) bound absorbs the first step's four choices as a constant; restore visited state when backtracking.
-- Sudoku sets must be initialized and seeded from the board before search. N-Queens set checks are expected O(1), not a scan.
-- Root-to-leaf pseudocode should add node values if the output is a list of integers. Copy the path when recording a result.
-- DAG traversal should stop exploring at the target after recording the path (while still undoing the choice); handle vertices with no adjacency list. For cyclic graphs enumerating simple paths, use path-local visited state, not a global visited set.
+- DAG traversal should stop exploring at the target after recording the path (while still undoing the choice); handle vertices with no adjacency list. 
 - These are conceptual templates and pseudocode; not standalone compiled Java programs. No tests were run.
